@@ -37,12 +37,80 @@
       referrerpolicy="no-referrer"
     ></script>
     <script>
-      // After 2.5 seconds hide preloader and show content
-      setTimeout(function () {
-        $(".wrapper").fadeOut("slow", function () {
-          $(".content").fadeIn("slow");
-        });
-      }, 3500);
+      /**
+       * PreloaderConfig — JavaScript configuration helper.
+       *
+       * Usage:
+       *   PreloaderConfig.init({
+       *     size: '300px',
+       *     background: '#1a1a2e',
+       *     colors: ['#e94560', '#0f3460', '#533483', '#16213e'],
+       *     gradientDuration: '10s',
+       *     boxDuration: '2s',
+       *     clipBorderRadius: '8%',
+       *     displayDuration: 5000   // ms before hiding the preloader
+       *   });
+       *
+       * Every property is optional; omitted ones keep the CSS default.
+       */
+      var PreloaderConfig = (function () {
+        var defaults = {
+          size: null,
+          background: null,
+          colors: null,
+          gradientDuration: null,
+          boxDuration: null,
+          clipBorderRadius: null,
+          displayDuration: 3500,
+        };
+
+        function applyVar(name, value) {
+          if (value != null) {
+            document.documentElement.style.setProperty(name, value);
+          }
+        }
+
+        function init(opts) {
+          opts = opts || {};
+          var cfg = {};
+          for (var key in defaults) {
+            cfg[key] = opts[key] !== undefined ? opts[key] : defaults[key];
+          }
+
+          applyVar("--preloader-size", cfg.size);
+          applyVar("--preloader-bg", cfg.background);
+          applyVar("--gradient-animation-duration", cfg.gradientDuration);
+          applyVar("--box-animation-duration", cfg.boxDuration);
+          applyVar("--clip-border-radius", cfg.clipBorderRadius);
+
+          if (Array.isArray(cfg.colors)) {
+            for (var i = 0; i < 9; i++) {
+              var color = cfg.colors[i % cfg.colors.length];
+              applyVar("--gradient-color-" + (i + 1), color);
+            }
+          }
+
+          // Hide preloader & reveal content after displayDuration
+          setTimeout(function () {
+            $(".wrapper").fadeOut("slow", function () {
+              $(".content").fadeIn("slow");
+            });
+          }, cfg.displayDuration);
+        }
+
+        return { init: init };
+      })();
+
+      // Initialise with defaults (edit the object below to customise)
+      PreloaderConfig.init(/* {
+        size: '300px',
+        background: '#1a1a2e',
+        colors: ['#e94560', '#0f3460', '#533483', '#16213e'],
+        gradientDuration: '10s',
+        boxDuration: '2s',
+        clipBorderRadius: '8%',
+        displayDuration: 5000
+      } */);
     </script>
   </body>
 </html>

@@ -1,3 +1,42 @@
+/*
+ * Preloader 1 — Customizable via CSS Variables
+ *
+ * Override any variable on :root or .wrapper to customise the preloader.
+ *
+ * Example:
+ *   :root {
+ *     --preloader-size: 300px;
+ *     --gradient-color-1: #ff0000;
+ *     --box-animation-duration: 2s;
+ *   }
+ */
+
+:root {
+  /* ── Size ─────────────────────────────────────────────────── */
+  --preloader-size: 200px;
+
+  /* ── Background ───────────────────────────────────────────── */
+  --preloader-bg: #fff;
+
+  /* ── Gradient Colors (left → right) ───────────────────────── */
+  --gradient-color-1: #141562;
+  --gradient-color-2: #486fbc;
+  --gradient-color-3: #eab5a1;
+  --gradient-color-4: #8dd6ff;
+  --gradient-color-5: #4973c9;
+  --gradient-color-6: #d07ca7;
+  --gradient-color-7: #f4915e;
+  --gradient-color-8: #f5919e;
+  --gradient-color-9: #b46f89;
+
+  /* ── Animation Durations ──────────────────────────────────── */
+  --gradient-animation-duration: 15s;
+  --box-animation-duration: 3.5s;
+
+  /* ── Clip‑path border radius ──────────────────────────────── */
+  --clip-border-radius: 5%;
+}
+
 *,
 *:before,
 *:after {
@@ -10,13 +49,13 @@
   position: fixed;
   left: 50%;
   top: 50%;
-  margin: -100px; /* -$w-size/2 where $w-size = 200px */
-  width: 200px;
-  height: 200px;
+  margin: calc(var(--preloader-size) / -2);
+  width: var(--preloader-size);
+  height: var(--preloader-size);
   background-color: transparent;
   border: none;
   z-index: 9999;
-  background: #fff;
+  background: var(--preloader-bg);
   -webkit-user-select: none;
 }
 
@@ -37,17 +76,17 @@
   background: rgba(135, 0, 0, 0.6);
   background: linear-gradient(
     to right,
-    #141562,
-    #486fbc,
-    #eab5a1,
-    #8dd6ff,
-    #4973c9,
-    #d07ca7,
-    #f4915e,
-    #f5919e,
-    #b46f89,
-    #141562,
-    #486fbc
+    var(--gradient-color-1),
+    var(--gradient-color-2),
+    var(--gradient-color-3),
+    var(--gradient-color-4),
+    var(--gradient-color-5),
+    var(--gradient-color-6),
+    var(--gradient-color-7),
+    var(--gradient-color-8),
+    var(--gradient-color-9),
+    var(--gradient-color-1),
+    var(--gradient-color-2)
   );
   background-position: 0% 50%;
   background-size: 1000% 1000%;
@@ -55,27 +94,33 @@
 }
 
 .wrapper .box-wrap .box.one {
-  animation: moveGradient 15s infinite, oneMove 3.5s infinite;
+  animation: moveGradient var(--gradient-animation-duration) infinite,
+    oneMove var(--box-animation-duration) infinite;
 }
 
 .wrapper .box-wrap .box.two {
-  animation: moveGradient 15s infinite, twoMove 3.5s 0.15s infinite;
+  animation: moveGradient var(--gradient-animation-duration) infinite,
+    twoMove var(--box-animation-duration) 0.15s infinite;
 }
 
 .wrapper .box-wrap .box.three {
-  animation: moveGradient 15s infinite, threeMove 3.5s 0.3s infinite;
+  animation: moveGradient var(--gradient-animation-duration) infinite,
+    threeMove var(--box-animation-duration) 0.3s infinite;
 }
 
 .wrapper .box-wrap .box.four {
-  animation: moveGradient 15s infinite, fourMove 3.5s 0.575s infinite;
+  animation: moveGradient var(--gradient-animation-duration) infinite,
+    fourMove var(--box-animation-duration) 0.575s infinite;
 }
 
 .wrapper .box-wrap .box.five {
-  animation: moveGradient 15s infinite, fiveMove 3.5s 0.725s infinite;
+  animation: moveGradient var(--gradient-animation-duration) infinite,
+    fiveMove var(--box-animation-duration) 0.725s infinite;
 }
 
 .wrapper .box-wrap .box.six {
-  animation: moveGradient 15s infinite, sixMove 3.5s 0.875s infinite;
+  animation: moveGradient var(--gradient-animation-duration) infinite,
+    sixMove var(--box-animation-duration) 0.875s infinite;
 }
 
 /* Gradient Animation */
@@ -89,35 +134,35 @@
 @keyframes oneMove {
   0% {
     visibility: visible;
-    clip-path: inset(0% 35% 70% round 5%);
+    clip-path: inset(0% 35% 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   14.2857% {
-    clip-path: inset(0% 35% 70% round 5%);
+    clip-path: inset(0% 35% 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   28.5714% {
-    clip-path: inset(35% round 5%);
+    clip-path: inset(35% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   42.8571% {
-    clip-path: inset(35% 70% 35% 0 round 5%);
+    clip-path: inset(35% 70% 35% 0 round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   57.1428% {
-    clip-path: inset(35% 70% 35% 0 round 5%);
+    clip-path: inset(35% 70% 35% 0 round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   71.4285% {
-    clip-path: inset(0% 70% 70% 0 round 5%);
+    clip-path: inset(0% 70% 70% 0 round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   85.7142% {
-    clip-path: inset(0% 70% 70% 0 round 5%);
+    clip-path: inset(0% 70% 70% 0 round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   100% {
-    clip-path: inset(0% 35% 70% round 5%);
+    clip-path: inset(0% 35% 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
 }
@@ -125,35 +170,35 @@
 @keyframes twoMove {
   0% {
     visibility: visible;
-    clip-path: inset(0% 70% 70% 0 round 5%);
+    clip-path: inset(0% 70% 70% 0 round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   14.2857% {
-    clip-path: inset(0% 70% 70% 0 round 5%);
+    clip-path: inset(0% 70% 70% 0 round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   28.5714% {
-    clip-path: inset(0% 35% 70% round 5%);
+    clip-path: inset(0% 35% 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   42.8571% {
-    clip-path: inset(0% 35% 70% round 5%);
+    clip-path: inset(0% 35% 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   57.1428% {
-    clip-path: inset(35% round 5%);
+    clip-path: inset(35% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   71.4285% {
-    clip-path: inset(35% 70% 35% 0 round 5%);
+    clip-path: inset(35% 70% 35% 0 round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   85.7142% {
-    clip-path: inset(35% 70% 35% 0 round 5%);
+    clip-path: inset(35% 70% 35% 0 round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   100% {
-    clip-path: inset(0% 70% 70% 0 round 5%);
+    clip-path: inset(0% 70% 70% 0 round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
 }
@@ -161,35 +206,35 @@
 @keyframes threeMove {
   0% {
     visibility: visible;
-    clip-path: inset(35% 70% 35% 0 round 5%);
+    clip-path: inset(35% 70% 35% 0 round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   14.2857% {
-    clip-path: inset(35% 70% 35% 0 round 5%);
+    clip-path: inset(35% 70% 35% 0 round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   28.5714% {
-    clip-path: inset(0% 70% 70% 0 round 5%);
+    clip-path: inset(0% 70% 70% 0 round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   42.8571% {
-    clip-path: inset(0% 70% 70% 0 round 5%);
+    clip-path: inset(0% 70% 70% 0 round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   57.1428% {
-    clip-path: inset(0% 35% 70% round 5%);
+    clip-path: inset(0% 35% 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   71.4285% {
-    clip-path: inset(0% 35% 70% round 5%);
+    clip-path: inset(0% 35% 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   85.7142% {
-    clip-path: inset(35% round 5%);
+    clip-path: inset(35% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   100% {
-    clip-path: inset(35% 70% 35% 0 round 5%);
+    clip-path: inset(35% 70% 35% 0 round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
 }
@@ -197,35 +242,35 @@
 @keyframes fourMove {
   0% {
     visibility: visible;
-    clip-path: inset(35% 0% 35% 70% round 5%);
+    clip-path: inset(35% 0% 35% 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   14.2857% {
-    clip-path: inset(35% 0% 35% 70% round 5%);
+    clip-path: inset(35% 0% 35% 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   28.5714% {
-    clip-path: inset(35% round 5%);
+    clip-path: inset(35% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   42.8571% {
-    clip-path: inset(70% 35% 0% 35% round 5%);
+    clip-path: inset(70% 35% 0% 35% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   57.1428% {
-    clip-path: inset(70% 35% 0% 35% round 5%);
+    clip-path: inset(70% 35% 0% 35% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   71.4285% {
-    clip-path: inset(70% 0 0 70% round 5%);
+    clip-path: inset(70% 0 0 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   85.7142% {
-    clip-path: inset(70% 0 0 70% round 5%);
+    clip-path: inset(70% 0 0 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   100% {
-    clip-path: inset(35% 0% 35% 70% round 5%);
+    clip-path: inset(35% 0% 35% 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
 }
@@ -233,35 +278,35 @@
 @keyframes fiveMove {
   0% {
     visibility: visible;
-    clip-path: inset(70% 0 0 70% round 5%);
+    clip-path: inset(70% 0 0 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   14.2857% {
-    clip-path: inset(70% 0 0 70% round 5%);
+    clip-path: inset(70% 0 0 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   28.5714% {
-    clip-path: inset(35% 0% 35% 70% round 5%);
+    clip-path: inset(35% 0% 35% 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   42.8571% {
-    clip-path: inset(35% 0% 35% 70% round 5%);
+    clip-path: inset(35% 0% 35% 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   57.1428% {
-    clip-path: inset(35% round 5%);
+    clip-path: inset(35% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   71.4285% {
-    clip-path: inset(70% 35% 0% 35% round 5%);
+    clip-path: inset(70% 35% 0% 35% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   85.7142% {
-    clip-path: inset(70% 35% 0% 35% round 5%);
+    clip-path: inset(70% 35% 0% 35% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   100% {
-    clip-path: inset(70% 0 0 70% round 5%);
+    clip-path: inset(70% 0 0 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
 }
@@ -269,35 +314,35 @@
 @keyframes sixMove {
   0% {
     visibility: visible;
-    clip-path: inset(70% 35% 0% 35% round 5%);
+    clip-path: inset(70% 35% 0% 35% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   14.2857% {
-    clip-path: inset(70% 35% 0% 35% round 5%);
+    clip-path: inset(70% 35% 0% 35% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   28.5714% {
-    clip-path: inset(70% 0 0 70% round 5%);
+    clip-path: inset(70% 0 0 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   42.8571% {
-    clip-path: inset(70% 0 0 70% round 5%);
+    clip-path: inset(70% 0 0 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   57.1428% {
-    clip-path: inset(35% 0% 35% 70% round 5%);
+    clip-path: inset(35% 0% 35% 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   71.4285% {
-    clip-path: inset(35% 0% 35% 70% round 5%);
+    clip-path: inset(35% 0% 35% 70% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   85.7142% {
-    clip-path: inset(35% round 5%);
+    clip-path: inset(35% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
   100% {
-    clip-path: inset(70% 35% 0% 35% round 5%);
+    clip-path: inset(70% 35% 0% 35% round var(--clip-border-radius));
     animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
   }
 }
