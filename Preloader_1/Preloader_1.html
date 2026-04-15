@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <title>Preloader 1</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Security headers via meta tags -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none';"
+    />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
     <link rel="stylesheet" href="Preloader_1.css" />
-    <style>
-      /* Hide content initially */
-      .content {
-        display: none;
-      }
-    </style>
   </head>
   <body>
     <!-- Preloader -->
@@ -36,13 +39,6 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     ></script>
-    <script>
-      // After 2.5 seconds hide preloader and show content
-      setTimeout(function () {
-        $(".wrapper").fadeOut("slow", function () {
-          $(".content").fadeIn("slow");
-        });
-      }, 3500);
-    </script>
+    <script src="Preloader_1.js"></script>
   </body>
 </html>

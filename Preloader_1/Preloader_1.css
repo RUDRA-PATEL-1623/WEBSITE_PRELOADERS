@@ -6,6 +6,11 @@
   padding: 0;
 }
 
+/* Hide content initially (moved from inline style for CSP compliance) */
+.content {
+  display: none;
+}
+
 .wrapper {
   position: fixed;
   left: 50%;

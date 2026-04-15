@@ -1,0 +1,27 @@
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.secret
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules/
+bower_components/
